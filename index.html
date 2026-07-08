@@ -3,56 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glassmorphism Login</title>
+    <title>Liquid Gooey Menu | Day 7</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
-    <!-- Premium Loading Screen -->
-    <div class="loader-wrapper" id="loader">
-        <div class="loader">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <div class="loader-text">INITIALIZING...</div>
-    </div>
+    
+    <!-- This SVG defines the complex math needed for the liquid effect -->
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" style="display: none;">
+        <defs>
+            <filter id="gooey">
+                <!-- 1. Blur the elements so their pixels bleed together -->
+                <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur" />
+                <!-- 2. Sharpen the Alpha channel to create a hard surface tension edge -->
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+                <!-- 3. Render the sharp icons back on top -->
+                <feBlend in="SourceGraphic" in2="goo" />
+            </filter>
+        </defs>
+    </svg>
 
-    <!-- Background Animated Shapes -->
-    <div class="background">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
+    <div class="menu-container">
+        <!-- The filter is applied to this wrapper in CSS -->
+        <div class="menu">
+            <!-- Sub buttons -->
+            <div class="menu-item i-1"><ion-icon name="heart"></ion-icon></div>
+            <div class="menu-item i-2"><ion-icon name="chatbubble"></ion-icon></div>
+            <div class="menu-item i-3"><ion-icon name="share-social"></ion-icon></div>
+            <div class="menu-item i-4"><ion-icon name="bookmark"></ion-icon></div>
+            <div class="menu-item i-5"><ion-icon name="settings"></ion-icon></div>
+            
+            <!-- Main Button -->
+            <div class="main-button" id="mainBtn">
+                <ion-icon name="add" class="plus"></ion-icon>
+            </div>
+        </div>
     </div>
     
-    <!-- Glassmorphism Login Container -->
-    <div class="glass-container">
-        <form class="login-form" id="loginForm">
-            <h2>Welcome Back</h2>
-            <p>Enter your details to continue</p>
-            
-            <div class="input-group">
-                <input type="text" id="username" required>
-                <label for="username">Username</label>
-            </div>
-            
-            <div class="input-group">
-                <input type="password" id="password" required>
-                <label for="password">Password</label>
-            </div>
-            
-            <div class="options">
-                <label class="remember">
-                    <input type="checkbox"> Remember me
-                </label>
-                <a href="#" class="forgot">Forgot password?</a>
-            </div>
-            
-            <button type="submit" class="btn">Login</button>
-            <p class="signup">Don't have an account? <a href="#">Sign up</a></p>
-        </form>
-    </div>
     <script src="script.js"></script>
 </body>
 </html>
